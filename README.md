@@ -8,7 +8,7 @@ Arduino Nano firmware for the MRCS Spring Switch Simulator V1.1 board. The S3 si
 |---|---|
 | `Spring_Switch_V1c_SS_only/` | Main sketch for the S3 board |
 | `I2C_Scanner/` | Utility sketch that finds the I2C address of the optional LCD |
-| `.docx` file | S3 user guide (beta) |
+| MRCS_Spring_Switch_V1_1_beta.pdf | S3 user guide (beta) |
 
 Each sketch is in its own folder so it opens directly in the Arduino IDE.
 
