@@ -2,6 +2,10 @@
 
 Arduino Nano firmware for the MRCS Spring Switch Simulator V1.1 board. The S3 simulates a spring switch at one end of a siding: a train leaving the siding reverses the turnout, and the turnout returns to normal 10 seconds after the train has cleared the points.
 
+![Animated demo of the S3: a train leaves the siding, the switch throws, and the LCD and LEDs follow the state machine](demo/S3_demo.gif)
+
+*Animated demo of the sketch's state machine. Full-size video: [demo/S3_demo.mp4](demo/S3_demo.mp4).*
+
 ## Files
 
 | Folder | Contents |
@@ -9,6 +13,7 @@ Arduino Nano firmware for the MRCS Spring Switch Simulator V1.1 board. The S3 si
 | `Spring_Switch_V1c_SS_only/` | Main sketch for the S3 board |
 | `I2C_Scanner/` | Utility sketch that finds the I2C address of the optional LCD |
 | MRCS_Spring_Switch_V1_1_beta.pdf | S3 user guide (beta) |
+| `demo/` | Animated demo of the state machine (GIF and MP4) |
 
 Each sketch is in its own folder so it opens directly in the Arduino IDE.
 
