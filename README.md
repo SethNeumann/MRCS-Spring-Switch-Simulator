@@ -32,9 +32,10 @@ Each sketch is in its own folder so it opens directly in the Arduino IDE.
 | D9 | Hand throw toggle input (active LOW) |
 | D12 | Turnout motor relay output (active LOW) |
 | D11 | Unused output, held HIGH |
-| D4 | Yellow LED: on while the hand throw is on |
+| D4 | Yellow LED: flashes while the hand throw is on |
 | D5 | Red LED |
 | D6 | Green LED |
+| D13 | On-board LED: lit while either sensor (A0 or A1) is active |
 | A4 / A5 | I2C SDA / SCL for the optional LCD |
 
 All inputs use the Nano's internal pull-ups, so any sensor that pulls the input to ground when active will work (EOPD optical detectors, current detectors, push buttons).

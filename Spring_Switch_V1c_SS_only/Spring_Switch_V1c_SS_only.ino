@@ -6,6 +6,11 @@ The millis function is used to add a delay before the switch returns to normal.
 Code will run on an Arduino Nano
 A QC1602A 16x2 LCD with an I2C backpack shows the state and the countdown in seconds.
 Requires the "LiquidCrystal I2C" library (Frank de Brabander) from the Library Manager.
+
+20261228 - changed local LED to Flash per Julius Olajos - he's with a club in Ontario and suggested this change earlier in development
+20261228 - Added a diagnostic - in either of the sensors (siding or point) is covered, the on board LED (D13) goes on. This probably 
+won't be visible but is only for testing.
+
 */
 
 #include <Wire.h>
@@ -35,6 +40,9 @@ int yellow_led_pin = 4;
 int red_led_pin = 5;
 int green_led_pin = 6;
 
+// Nano on-board LED (active HIGH): lit while any sensor input is active
+int sensor_led_pin = 13;
+
 // QC1602A LCD via I2C backpack. Nano hardware I2C: SDA = A4, SCL = A5.
 // Backpack address is usually 0x27; some use 0x3F.
 LiquidCrystal_I2C lcd(0x27, 16, 2);
@@ -50,12 +58,14 @@ void setup()
   pinMode(yellow_led_pin, OUTPUT);
   pinMode(red_led_pin, OUTPUT);
   pinMode(green_led_pin, OUTPUT);
+  pinMode(sensor_led_pin, OUTPUT);
 
   digitalWrite(variable_throw_pin, HIGH);
   digitalWrite(spring_throw_pin, HIGH);
   digitalWrite(yellow_led_pin, HIGH);
   digitalWrite(red_led_pin, HIGH);
   digitalWrite(green_led_pin, LOW);
+  digitalWrite(sensor_led_pin, LOW);
 
   lcd.init();
   lcd.backlight();
@@ -68,6 +78,7 @@ unsigned long currentMillis = 0;
 unsigned long previousMillis = 0;
 unsigned long point_start_millis = 0; // when A1 (point sensor) last became active
 const unsigned long interval = 10000;
+const unsigned long flash_interval = 500; // yellow LED on/off time in ms while in local control
 
 // Define the actions.
 
@@ -180,8 +191,11 @@ void loop()
   bool siding_sensor_active = siding_sensor_value == LOW;
   bool ss_hand_throw_active = ss_hand_throw_value == LOW;
 
-  // Yellow LED follows the hand throw toggle.
-  if ( ss_hand_throw_active ) {
+  // On-board LED lights while either sensor is active.
+  digitalWrite(sensor_led_pin, (siding_sensor_active || point_sensor_active) ? HIGH : LOW);
+
+  // Yellow LED flashes while the hand throw toggle is on (local control).
+  if ( ss_hand_throw_active && (millis() / flash_interval) % 2 == 0 ) {
     turn_yellow_on();
   }
   else {
